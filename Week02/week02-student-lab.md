@@ -20,6 +20,8 @@ Open the `java-basics-week2` pack (or your Week 2 project). Find:
 
 Open `RobotMath.java` and read `deadband(...)` — it's done for you as a worked example.
 
+> **⚠️ The pack is source only.** It has no Gradle wrapper, so you can't just open it and run it — `gradlew` will say *"not recognized."* Generate a fresh WPILib project (`Template → java → Timed Robot`) and copy these `src/` files into it. See the pack README, or the troubleshooting table below.
+
 ---
 
 ## Step 1 — Read a method (4 min)
@@ -114,6 +116,7 @@ double commanded = RobotMath.deadband(rawY, 0.1);
 
 | Problem | Try this |
 |---|---|
+| **`gradlew is not recognized`** | This starter is **source only** — it has no Gradle wrapper. Generate a fresh WPILib project (`Template → java → Timed Robot`) and copy the `src/` files into it (see the pack README). In PowerShell, run `.\gradlew` with the leading `.\`. |
 | `./gradlew: not found` | On Windows type `gradlew test`. Make sure the terminal is in the project folder. |
 | First `test` run hangs a while | Normal on the first run — it's downloading dependencies. Give it a minute. |
 | A test fails | Read the expected-vs-actual in the message. Check signs and parentheses. Print the inputs if unsure. |

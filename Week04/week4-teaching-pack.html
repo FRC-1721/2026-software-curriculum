@@ -1,0 +1,316 @@
+<title>Week 4 Teaching Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#F4F1EC; --surface:#FFFFFF; --surface-2:#FBF9F5; --line:#E2DCD2; --line-strong:#CFC7B9;
+    --ink:#1A1C20; --muted:#5C6069; --faint:#8A8E97;
+    --amber:#D9540B; --amber-soft:#F6E7D8; --amber-ink:#B5470C;
+    --teal:#0B7A7A; --teal-soft:#DDEEEC; --code-bg:#1C1F24; --code-ink:#E9E6E0;
+    --shadow:0 1px 2px rgba(26,28,32,.04), 0 4px 16px rgba(26,28,32,.05); --radius:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#131519; --surface:#1B1E23; --surface-2:#212429; --line:#2C3037; --line-strong:#3A3F47;
+      --ink:#E9E6E0; --muted:#A0A4AC; --faint:#767B84;
+      --amber:#F2762E; --amber-soft:#3A2413; --amber-ink:#F2762E; --teal:#3DC7BE; --teal-soft:#12312F;
+      --code-bg:#0F1114; --code-ink:#E9E6E0; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#131519; --surface:#1B1E23; --surface-2:#212429; --line:#2C3037; --line-strong:#3A3F47;
+    --ink:#E9E6E0; --muted:#A0A4AC; --faint:#767B84;
+    --amber:#F2762E; --amber-soft:#3A2413; --amber-ink:#F2762E; --teal:#3DC7BE; --teal-soft:#12312F;
+    --code-bg:#0F1114; --code-ink:#E9E6E0; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px; margin:0 auto; padding:0 24px 96px}
+  h1,h2,h3{font-family:"Archivo",ui-sans-serif,system-ui,sans-serif; text-wrap:balance; margin:0}
+  a{color:var(--teal)}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:2px; border-radius:3px}
+  .topbar{position:sticky; top:0; z-index:30; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:900px; margin:0 auto; padding:11px 24px; display:flex; align-items:center; gap:14px}
+  .tb-mark{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber-ink)}
+  .tb-sep{flex:1}
+  .toggle{font:inherit; font-size:12px; font-family:"IBM Plex Mono",monospace; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:5px 13px; cursor:pointer}
+  .toggle:hover{border-color:var(--line-strong); color:var(--ink)}
+  header.hero{padding:48px 0 26px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber-ink); font-weight:600; margin-bottom:16px}
+  header.hero h1{font-size:clamp(30px,5vw,44px); font-weight:800; line-height:1.05; letter-spacing:-.02em}
+  .goal{margin-top:16px; font-size:17px; color:var(--muted); max-width:62ch}
+  .goal b{color:var(--ink); font-weight:600}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .chip{font-family:"IBM Plex Mono",monospace; font-size:12px; padding:6px 12px; border:1px solid var(--line-strong); border-radius:999px; color:var(--muted); background:var(--surface)}
+  .chip b{color:var(--ink); font-weight:600}
+  .tabs{position:sticky; top:45px; z-index:20; display:flex; gap:6px; padding:14px 0 12px; margin-bottom:8px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(6px); border-bottom:1px solid var(--line)}
+  .tab{font-family:"Archivo",sans-serif; font-weight:700; font-size:14px; color:var(--muted); background:transparent; border:1px solid transparent; border-radius:999px; padding:8px 18px; cursor:pointer}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:#fff; background:var(--amber); border-color:var(--amber)}
+  :root[data-theme="dark"] .tab[aria-selected="true"], :root:not([data-theme="light"]) .tab[aria-selected="true"]{color:#14161A}
+  .panel[hidden]{display:none}
+  section{margin-top:34px}
+  section:first-child{margin-top:20px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+  .sec-head h2{font-size:15px; font-weight:700; letter-spacing:.02em}
+  .sec-head .num{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--amber-ink); font-weight:600}
+  .sec-head .note{margin-left:auto; font-size:12.5px; color:var(--faint)}
+  p{max-width:68ch}
+  .lead-p{color:var(--muted)}
+  .checklist{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px}
+  .checklist li{position:relative; padding-left:28px; font-size:14.5px; max-width:70ch}
+  .checklist li::before{content:""; position:absolute; left:0; top:4px; width:15px; height:15px; border-radius:4px; border:1.5px solid var(--line-strong); background:var(--surface)}
+  .callout{background:var(--amber-soft); border:1px solid color-mix(in srgb,var(--amber) 30%,transparent); border-radius:var(--radius); padding:14px 17px; font-size:14.5px; margin-top:16px; max-width:74ch}
+  .callout .lab{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--amber-ink); font-weight:600; display:block; margin-bottom:5px}
+  .callout.teal{background:var(--teal-soft); border-color:color-mix(in srgb,var(--teal) 30%,transparent)}
+  .callout.teal .lab{color:var(--teal)}
+  .callout b{color:var(--ink)}
+  .diagram-box{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-top:6px; overflow-x:auto}
+  pre{background:var(--code-bg); color:var(--code-ink); border-radius:8px; padding:14px 16px; overflow-x:auto; font-family:"IBM Plex Mono",monospace; font-size:13px; line-height:1.55; margin:10px 0; border:1px solid rgba(255,255,255,.06)}
+  pre.diagram{background:var(--surface-2); color:var(--ink); border:1px dashed var(--line-strong)}
+  pre .c{color:#8A8E97} pre .k{color:#F2762E} pre .s{color:#3DC7BE}
+  code.inl{font-family:"IBM Plex Mono",monospace; font-size:12.5px; background:var(--surface-2); border:1px solid var(--line); padding:1px 6px; border-radius:5px; color:var(--teal)}
+  .timeline{display:flex; flex-direction:column; gap:14px; margin-top:6px}
+  .seg{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .seg-head{display:flex; align-items:center; gap:14px; padding:14px 18px; border-bottom:1px solid var(--line); background:var(--surface-2)}
+  .seg-time{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:13px; color:var(--amber-ink); flex:none; width:96px}
+  .seg-title{font-family:"Archivo",sans-serif; font-weight:700; font-size:16px}
+  .seg-body{padding:14px 18px 18px}
+  .lbl{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); font-weight:600; margin:14px 0 6px}
+  ol.steps, ul.plain{margin:6px 0 0; padding-left:20px}
+  ol.steps li, ul.plain li{margin:5px 0; font-size:14.5px; max-width:70ch}
+  .qa{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
+  .qa details{border-bottom:1px solid var(--line)}
+  .qa details:last-child{border-bottom:none}
+  .qa summary{cursor:pointer; padding:13px 18px; font-weight:600; font-size:14.5px; list-style:none; display:flex; gap:10px; align-items:flex-start}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::before{content:"Q"; font-family:"IBM Plex Mono",monospace; color:var(--amber-ink); font-weight:600; flex:none}
+  .qa details[open] summary{background:var(--surface-2)}
+  .qa .ans{padding:0 18px 15px 40px; font-size:14.5px; color:var(--muted); max-width:72ch}
+  .qa .ans b{color:var(--ink)} .qa .ans code{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--teal)}
+  .tbl-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:6px}
+  table{border-collapse:collapse; width:100%; min-width:520px; background:var(--surface); font-size:14px}
+  th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:600; background:var(--surface-2)}
+  tbody tr:last-child td{border-bottom:none}
+  td b{font-weight:600} td code, th code{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--teal)}
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 18px 18px; margin-top:14px}
+  .step-h{display:flex; align-items:baseline; gap:12px; margin-bottom:4px}
+  .step-n{font-family:"Archivo",sans-serif; font-weight:800; color:#fff; background:var(--amber); width:26px; height:26px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; flex:none; font-size:14px}
+  :root[data-theme="dark"] .step-n, :root:not([data-theme="light"]) .step-n{color:#14161A}
+  .step-title{font-family:"Archivo",sans-serif; font-weight:700; font-size:17px}
+  .step-time{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--faint)}
+  .check{display:flex; gap:9px; align-items:flex-start; background:var(--teal-soft); border:1px solid color-mix(in srgb,var(--teal) 30%,transparent); border-radius:8px; padding:10px 13px; margin-top:12px; font-size:14px}
+  .check .ck{color:var(--teal); font-weight:700; flex:none}
+  .check b{color:var(--ink)}
+  .finish{background:var(--surface); border:2px solid var(--amber); border-radius:var(--radius); padding:18px 20px; margin-top:8px; box-shadow:var(--shadow)}
+  .finish h3{font-family:"Archivo",sans-serif; font-size:18px; margin-bottom:10px}
+  .finish .checklist li::before{border-color:var(--amber)}
+  footer{margin-top:52px; padding-top:20px; border-top:1px solid var(--line); color:var(--faint); font-size:13px}
+  footer b{color:var(--muted); font-weight:600}
+  @media (max-width:640px){.seg-head{flex-wrap:wrap; gap:6px} .seg-time{width:auto}}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto; transition:none!important}}
+</style>
+
+<div class="topbar"><div class="topbar-in">
+  <span class="tb-mark">FRC 1721 · Week 04 · Teaching Pack</span>
+  <span class="tb-sep"></span>
+  <button class="toggle" id="themeBtn" aria-label="Toggle color theme">◐ Theme</button>
+</div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 4 of 12 · Closes Phase A</div>
+    <h1>The command-based framework</h1>
+    <p class="goal"><b>Goal for the hour:</b> every student builds a working <code class="inl">Subsystem</code> with a <b>default command</b> and a <b>button-bound command</b>, runs it in simulation, and watches the scheduler drive it.</p>
+    <div class="chips">
+      <span class="chip"><b>60</b> min</span><span class="chip">Command Robot template</span><span class="chip"><b>Sim</b> only</span><span class="chip">Phase A checkpoint</span><span class="chip">Deliverable: a live subsystem</span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-mentor" aria-selected="true" aria-controls="panel-mentor">Mentor Guide</button>
+    <button class="tab" role="tab" id="tab-student" aria-selected="false" aria-controls="panel-student">Student Lab</button>
+  </div>
+
+  <!-- MENTOR -->
+  <div class="panel" id="panel-mentor" role="tabpanel" aria-labelledby="tab-mentor">
+    <section>
+      <div class="sec-head"><span class="num">01</span><h2>Before class — prep</h2></div>
+      <ul class="checklist">
+        <li>Everyone finished Week 3 (green state-machine test). Quick fix as they settle if not.</li>
+        <li><code class="inl">java-command-based-week4</code> reference branch ready (with the Gradle wrapper).</li>
+        <li>Know the template switch: Weeks 1–3 used <b>Timed Robot</b>; <b>Week 4 uses the <code class="inl">Command Robot</code> template</b> (scaffolds <code class="inl">RobotContainer</code>, adds the New Commands vendordep).</li>
+        <li>Sim mapping ready: <b>A = spin up</b> (held).</li>
+      </ul>
+      <div class="callout"><span class="lab">Most common friction</span>(1) wrong template — Timed Robot has no <code class="inl">RobotContainer</code>; (2) no <b>default command</b> set, so the subsystem does nothing at rest; (3) <code class="inl">Command.schedule()</code> is <b>deprecated in 2026</b> — bind to triggers, or use <code class="inl">CommandScheduler.getInstance().schedule(...)</code>.</div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">02</span><h2>Draw this — the scheduler loop</h2></div>
+      <div class="diagram-box"><pre class="diagram">Every 20 ms, Robot.java calls:  CommandScheduler.getInstance().run()
+        │
+        ├─ poll TRIGGERS ............ buttons &amp; conditions
+        ├─ run SCHEDULED COMMANDS ... one per subsystem at a time
+        └─ call each SUBSYSTEM.periodic()
+
+  A held?     → run spinUp(3000)
+  A released? → default command (idle) coasts it back down</pre></div>
+      <p class="lead-p" style="margin-top:14px">The message: you don't call motors directly — you bind controls to commands, and the scheduler runs them (including the default when nothing else is).</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">03</span><h2>Minute-by-minute</h2><span class="note">10 · 10 · 35 · 5</span></div>
+      <div class="timeline">
+        <div class="seg"><div class="seg-head"><span class="seg-time">0:00–0:10</span><span class="seg-title">Warm-up &amp; framing</span></div><div class="seg-body">
+          <ul class="plain"><li>Recap Weeks 2–3: "You wrote methods and a lambda-driven state machine. Today those lambdas bind to <em>commands</em>."</li><li>Point at the diagram — three things per loop: poll triggers, run commands, run <code class="inl">periodic()</code>.</li><li>Deliverable: <em>a subsystem you control with a button, plus a default command at rest.</em></li></ul>
+        </div></div>
+        <div class="seg"><div class="seg-head"><span class="seg-time">0:10–0:20</span><span class="seg-title">Concept + live demo</span></div><div class="seg-body">
+          <ol class="steps">
+            <li><b>Subsystem</b> — owns hardware; only one command uses it at a time.</li>
+            <li><b>Command</b> — an action, from a factory like <code class="inl">flywheel.spinUp(3000)</code>.</li>
+            <li><b>Default command</b> — runs when nothing else is; here <code class="inl">idle()</code>. No default → subsystem just sits.</li>
+            <li><b>Bindings</b> — <code class="inl">driver.a().whileTrue(flywheel.spinUp(3000))</code>.</li>
+            <li><b>Trigger</b> — fires on any boolean: <code class="inl">new Trigger(flywheel::atSpeed).onTrue(...)</code>.</li>
+          </ol>
+          <div class="lbl">Live demo (~5 min)</div>
+          <p>Show <code class="inl">spinUp</code>/<code class="inl">idle</code>/<code class="inl">periodic</code> in <code class="inl">Flywheel</code>, then the bindings in <code class="inl">RobotContainer</code>. Simulate → Teleoperated → hold A (velocity climbs) → release (coasts). Say it: <b>"I never called a motor — I bound a button to a command."</b></p>
+          <div class="callout teal"><span class="lab">Why it matters</span>Makes the scheduler visible: held → command; released → default. That loop is the model for the whole season.</div>
+        </div></div>
+        <div class="seg"><div class="seg-head"><span class="seg-time">0:20–0:55</span><span class="seg-title">Hands-on lab</span></div><div class="seg-body">
+          <div class="lbl">Core path</div>
+          <ul class="plain"><li>Generate a <b>Command Robot</b> project → complete <code class="inl">spinUp</code>/<code class="inl">idle</code> + <code class="inl">periodic</code> → set default command &amp; bind A in <code class="inl">RobotContainer</code> → <code class="inl">./gradlew test</code> → simulate, hold A.</li></ul>
+          <div class="lbl">Verify per pair</div>
+          <ul class="plain"><li>✅ model tests pass · ✅ hold A ramps up / release coasts down · ✅ can point to the default command and say when it runs.</li></ul>
+          <div class="lbl">Stretch</div>
+          <ul class="plain"><li>Compose (<code class="inl">andThen</code> / <code class="inl">Commands.sequence</code>) · a second condition <code class="inl">Trigger</code> · <code class="inl">toggleOnTrue</code> vs <code class="inl">whileTrue</code>.</li></ul>
+          <div class="lbl">Floating priorities</div>
+          <ul class="plain"><li>(1) wrong template / missing <code class="inl">RobotContainer</code> · (2) no default command · (3) reaching for <code class="inl">.schedule()</code> — use bindings.</li></ul>
+        </div></div>
+        <div class="seg"><div class="seg-head"><span class="seg-time">0:55–1:00</span><span class="seg-title">Wrap &amp; homework — end of Phase A</span></div><div class="seg-body">
+          <ul class="plain"><li>Confirm each pair drives the subsystem from the controller in sim.</li><li>Recap: "Subsystem owns it, Command acts on it, the scheduler runs it, the default fills the gaps."</li><li><b>Phase A checkpoint:</b> can independently build a subsystem + command and drive it in sim.</li><li><b>Homework:</b> add one more command; read ahead — Week 5 puts a real motor behind this.</li></ul>
+        </div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">04</span><h2>Anticipated questions</h2></div>
+      <div class="qa">
+        <details><summary>Timed Robot vs Command Robot template?</summary><div class="ans">Command Robot scaffolds <code>RobotContainer</code> and adds the command vendordep. Weeks 1–3 didn't need it; Week 4 on does.</div></details>
+        <details><summary>Nothing happens when I release the button.</summary><div class="ans">You didn't set a default command: <code>flywheel.setDefaultCommand(flywheel.idle())</code> — that's what runs when nothing else is.</div></details>
+        <details><summary>Can't I just call <code class="inl">spinUp().schedule()</code>?</summary><div class="ans"><code>Command.schedule()</code> is deprecated in 2026. Bind to a trigger (<code>whileTrue</code>/<code>onTrue</code>), or use <code>CommandScheduler.getInstance().schedule(...)</code> if you must.</div></details>
+        <details><summary><code class="inl">whileTrue</code> vs <code class="inl">onTrue</code>?</summary><div class="ans"><code>whileTrue</code> runs while the trigger is true and cancels when false; <code>onTrue</code> starts it once and lets it finish on its own.</div></details>
+        <details><summary>Why not just set the motor in <code class="inl">teleopPeriodic</code>?</summary><div class="ans">Works for one thing — but subsystems + commands prevent two bits of code fighting over a motor, compose cleanly, and reuse in autonomous.</div></details>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">05</span><h2>Differentiation &amp; contingencies</h2></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th></th><th>New to programming</th><th>Knows Java already</th></tr></thead>
+        <tbody>
+          <tr><td><b>Focus</b></td><td>The vocabulary: subsystem, command, default, binding. Fill the factories, bind A.</td><td>Compositions, extra Triggers, <code>whileTrue</code> vs <code>toggleOnTrue</code>.</td></tr>
+          <tr><td><b>Success</b></td><td>Hold A ramps the wheel; release coasts it.</td><td>A composed command + a condition Trigger working.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><span class="lab">Contingencies</span><b>Gradle trouble:</b> the model tests are the graded proof; the hold-A sim demo still shows the framework. <b>Behind from Week 3:</b> give the fill-in-the-blank <code class="inl">Flywheel</code> (factories <code class="inl">// TODO</code>), one method at a time.</div>
+    </section>
+  </div>
+
+  <!-- STUDENT -->
+  <div class="panel" id="panel-student" role="tabpanel" aria-labelledby="tab-student" hidden>
+    <section>
+      <p class="lead-p" style="font-size:16px">By the end of this hour you'll have a <code class="inl">Flywheel</code> subsystem you control with a button in the sim — spins up while you hold <b>A</b>, coasts down when you release — plus a passing test for its speed model. This is how real FRC robots are built.</p>
+      <div class="callout teal"><span class="lab">Four words this week</span><b>Subsystem</b> = owns one mechanism. · <b>Command</b> = an action that uses it. · <b>Scheduler</b> = runs commands each loop. · <b>Default command</b> = what runs when nothing else is asking.</div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">▶</span><h2>How it fits together</h2></div>
+      <div class="diagram-box"><pre class="diagram">Every 20 ms:  CommandScheduler.getInstance().run()
+   → checks your buttons / triggers
+   → runs the right command    (hold A → spinUp;  release → idle)
+   → calls Flywheel.periodic()  (advances the wheel's speed)</pre></div>
+      <p class="lead-p" style="margin-top:12px">You never poke the motor. You <b>bind a button to a command</b>, and the scheduler does the rest.</p>
+    </section>
+
+    <div class="step"><div class="step-h"><span class="step-n">0</span><span class="step-title">Get the starter</span><span class="step-time">3 min</span></div>
+      <p>Create a <b><code class="inl">Template → java → Command Robot</code></b> project (gives you a <code class="inl">RobotContainer</code>), or open the <code class="inl">java-command-based-week4</code> pack. Find <code class="inl">subsystems/Flywheel.java</code>, <code class="inl">subsystems/FlywheelModel.java</code> (done + tested), and <code class="inl">RobotContainer.java</code>.</p></div>
+
+    <div class="step"><div class="step-h"><span class="step-n">1</span><span class="step-title">Meet the subsystem</span><span class="step-time">4 min</span></div>
+      <p>A subsystem hands out <b>commands</b> instead of letting you touch the motor:</p>
+<pre><span class="k">public</span> Command spinUp(<span class="k">double</span> targetRpm) {
+  <span class="k">return</span> run(() -&gt; model.setTarget(targetRpm)).withName(<span class="s">"SpinUp"</span>);
+}</pre>
+      <div class="callout"><span class="lab">periodic()</span>Runs ~50×/second via the scheduler. Ours advances the sim: <code class="inl">model.update(0.02)</code>.</div></div>
+
+    <div class="step"><div class="step-h"><span class="step-n">2</span><span class="step-title">Write the two factories</span><span class="step-time">8 min</span></div>
+      <ul class="plain">
+        <li><b><code class="inl">spinUp(double targetRpm)</code></b> → <code class="inl">run(() -&gt; model.setTarget(targetRpm))</code></li>
+        <li><b><code class="inl">idle()</code></b> → <code class="inl">run(() -&gt; model.setTarget(0.0))</code> (the default — coast to a stop)</li>
+      </ul>
+      <div class="callout teal"><span class="lab">Hint</span>Both are one line, built with <code class="inl">run(...)</code>. Add <code class="inl">.withName("...")</code> to spot them in the scheduler.</div></div>
+
+    <div class="step"><div class="step-h"><span class="step-n">3</span><span class="step-title">Bind the controls</span><span class="step-time">6 min</span></div>
+      <p>In <code class="inl">RobotContainer.configureBindings()</code>:</p>
+<pre>flywheel.setDefaultCommand(flywheel.idle());
+driver.a().whileTrue(flywheel.spinUp(<span class="s">3000.0</span>));</pre>
+      <div class="callout teal"><span class="lab">whileTrue</span>Runs the command while A is held, cancels on release — so the default resumes automatically.</div></div>
+
+    <div class="step"><div class="step-h"><span class="step-n">4</span><span class="step-title">Test the model</span><span class="step-time">4 min</span></div>
+<pre>./gradlew test        <span class="c"># Windows: gradlew test</span></pre>
+      <div class="check"><span class="ck">✅ Checkpoint 1</span><span>The <code class="inl">FlywheelModel</code> tests pass — ramps to target, no overshoot, coasts back to zero.</span></div></div>
+
+    <div class="step"><div class="step-h"><span class="step-n">5</span><span class="step-title">Run it</span><span class="step-time">7 min</span></div>
+      <p>Simulate → <b>Teleoperated</b> → map a controller → <b>hold A</b> and watch the velocity climb toward 3000 (Sim GUI → NetworkTables, or a rate-limited print). <b>Release</b> → coasts to 0.</p>
+      <div class="check"><span class="ck">✅ Checkpoint 2</span><span>Holding A ramps the wheel up; releasing coasts it down.</span></div></div>
+
+    <div class="finish" style="margin-top:20px"><h3>🏁 You're done when… (end of Phase A!)</h3>
+      <ul class="checklist"><li><code class="inl">./gradlew test</code> passes.</li><li>Holding A spins the flywheel up in the sim; releasing coasts it down.</li><li>You can point to the default command and say when it runs.</li></ul></div>
+
+    <section>
+      <div class="sec-head"><span class="num">★</span><h2>Stretch goals</h2></div>
+      <ol class="steps">
+        <li><b>Compose commands</b> — <code class="inl">spinUp(3000).andThen(Commands.print("spun up"))</code> or a <code class="inl">Commands.sequence(...)</code>.</li>
+        <li><b>Add a Trigger</b> — the starter prints at speed via <code class="inl">new Trigger(flywheel::atSpeed)</code>; add another (e.g. past 1500 rpm).</li>
+        <li><b><code class="inl">whileTrue</code> vs <code class="inl">toggleOnTrue</code></b> — bind a second button and feel the difference.</li>
+        <li><b>Be a helper</b> — get a neighbor's flywheel spinning.</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">?</span><h2>Troubleshooting</h2></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>Problem</th><th>Try this</th></tr></thead>
+        <tbody>
+          <tr><td>No <code>RobotContainer</code></td><td>You used Timed Robot. Recreate with <b>Command Robot</b>.</td></tr>
+          <tr><td>Nothing happens on release</td><td>Set a default: <code>flywheel.setDefaultCommand(flywheel.idle());</code></td></tr>
+          <tr><td>Wheel never spins</td><td>Is <code>periodic()</code> calling <code>model.update(0.02)</code>? Is A bound with <code>whileTrue</code>?</td></tr>
+          <tr><td><code>schedule()</code> deprecated</td><td>Bind to a trigger instead of calling <code>Command.schedule()</code>.</td></tr>
+          <tr><td>Can't see velocity</td><td>Sim GUI → NetworkTables, or a rate-limited print in <code>periodic()</code>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">HW</span><h2>Homework</h2></div>
+      <ol class="steps"><li>Add one more command — a second button binding, or a small <code class="inl">sequence</code>.</li><li>Read-ahead: Week 5 puts a <b>real motor</b> behind this subsystem (swerve!).</li></ol>
+    </section>
+  </div>
+
+  <footer><b>FRC 1721 · Week 4 Teaching Pack.</b> The command-based framework — closes Phase A. Pairs with the <code>java-command-based-week4</code> starter (verified: model unit-tested; subsystem/container type-checked against the WPILib 2026 command API) and the 12-week program.</footer>
+</div>
+
+<script>
+  (function(){
+    var root=document.documentElement;
+    document.getElementById('themeBtn').addEventListener('click',function(){
+      var cur=root.getAttribute('data-theme');
+      if(!cur) cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      root.setAttribute('data-theme', cur==='dark'?'light':'dark');
+    });
+    var tabs=[['tab-mentor','panel-mentor'],['tab-student','panel-student']];
+    function select(id){tabs.forEach(function(t){var s=t[0]===id;document.getElementById(t[0]).setAttribute('aria-selected',s?'true':'false');document.getElementById(t[1]).hidden=!s;});window.scrollTo({top:0,behavior:'auto'});}
+    tabs.forEach(function(t){document.getElementById(t[0]).addEventListener('click',function(){select(t[0]);});});
+  })();
+</script>

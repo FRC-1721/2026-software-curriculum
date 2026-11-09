@@ -33,6 +33,8 @@ Open the `java-basics-week3` pack. Find:
 - `superstructure/Superstructure.java` — the state machine (a `switch`).
 - `src/test/.../SuperstructureTest.java` — the tests.
 
+> **⚠️ The pack is source only.** It has no Gradle wrapper, so you can't just open it and run it — `gradlew` will say *"not recognized."* Generate a fresh WPILib project (`Template → java → Timed Robot`) and copy these `src/` files into it. See the pack README, or the troubleshooting table below.
+
 ---
 
 ## Step 1 — Name the states (4 min)
@@ -116,6 +118,8 @@ RobotState state = superstructure.update(
 
 **✅ Checkpoint 2:** the printed state follows the diagram as you press buttons.
 
+> **No controller?** You don't need one. In the Sim GUI's **System Joysticks** panel, drag **"Keyboard 0"** into slot 0, turn on **Map gamepad** (DS menu) so A/B/Y line up, then either press the mapped keys (the Sim GUI window must have focus) or just **click the button boxes with the mouse** — A = button 1, B = 2, Y = 4.
+
 ---
 
 ## 🏁 You're done when…
@@ -137,10 +141,11 @@ RobotState state = superstructure.update(
 
 | Problem | Try this |
 |---|---|
+| **`gradlew is not recognized`** | This starter is **source only** — it has no Gradle wrapper. Generate a fresh WPILib project (`Template → java → Timed Robot`) and copy the `src/` files into it (see the pack README). In PowerShell, run `.\gradlew` with the leading `.\`. |
 | State never changes | You probably used `=` where you meant `==`, or a `case` is missing `break`. |
 | Test fails on one transition | The message names it — fix just that `case`. |
 | `-> Idle` prints constantly | You're printing every loop — print only when `state != lastState` (the starter already does this; check you didn't move the print). |
-| Buttons do nothing in sim | Set Robot State to **Teleoperated**, and make sure the Joysticks panel has a controller mapped. |
+| Buttons do nothing in sim | Set Robot State to **Teleoperated**; make sure slot 0 of the Joysticks panel has a controller (or **Keyboard 0**) mapped. |
 | `cannot find symbol RobotState` | Check the `import frc.robot.superstructure.RobotState;` and the `package` lines. |
 
 ---
