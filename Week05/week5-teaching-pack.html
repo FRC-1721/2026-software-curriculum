@@ -1,0 +1,337 @@
+<title>Week 5 Teaching Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#F4F1EC; --surface:#FFFFFF; --surface-2:#FBF9F5; --line:#E2DCD2; --line-strong:#CFC7B9;
+    --ink:#1A1C20; --muted:#5C6069; --faint:#8A8E97;
+    --amber:#D9540B; --amber-soft:#F6E7D8; --amber-ink:#B5470C;
+    --teal:#0B7A7A; --teal-soft:#DDEEEC; --code-bg:#1C1F24; --code-ink:#E9E6E0;
+    --shadow:0 1px 2px rgba(26,28,32,.04), 0 4px 16px rgba(26,28,32,.05); --radius:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#131519; --surface:#1B1E23; --surface-2:#212429; --line:#2C3037; --line-strong:#3A3F47;
+      --ink:#E9E6E0; --muted:#A0A4AC; --faint:#767B84;
+      --amber:#F2762E; --amber-soft:#3A2413; --amber-ink:#F2762E; --teal:#3DC7BE; --teal-soft:#12312F;
+      --code-bg:#0F1114; --code-ink:#E9E6E0; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#131519; --surface:#1B1E23; --surface-2:#212429; --line:#2C3037; --line-strong:#3A3F47;
+    --ink:#E9E6E0; --muted:#A0A4AC; --faint:#767B84;
+    --amber:#F2762E; --amber-soft:#3A2413; --amber-ink:#F2762E; --teal:#3DC7BE; --teal-soft:#12312F;
+    --code-bg:#0F1114; --code-ink:#E9E6E0; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px; margin:0 auto; padding:0 24px 96px}
+  h1,h2,h3{font-family:"Archivo",ui-sans-serif,system-ui,sans-serif; text-wrap:balance; margin:0}
+  a{color:var(--teal)}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:2px; border-radius:3px}
+  .topbar{position:sticky; top:0; z-index:30; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:900px; margin:0 auto; padding:11px 24px; display:flex; align-items:center; gap:14px}
+  .tb-mark{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber-ink)}
+  .tb-sep{flex:1}
+  .toggle{font:inherit; font-size:12px; font-family:"IBM Plex Mono",monospace; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:5px 13px; cursor:pointer}
+  .toggle:hover{border-color:var(--line-strong); color:var(--ink)}
+  header.hero{padding:48px 0 26px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber-ink); font-weight:600; margin-bottom:16px}
+  header.hero h1{font-size:clamp(30px,5vw,44px); font-weight:800; line-height:1.05; letter-spacing:-.02em}
+  .goal{margin-top:16px; font-size:17px; color:var(--muted); max-width:64ch}
+  .goal b{color:var(--ink); font-weight:600}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .chip{font-family:"IBM Plex Mono",monospace; font-size:12px; padding:6px 12px; border:1px solid var(--line-strong); border-radius:999px; color:var(--muted); background:var(--surface)}
+  .chip b{color:var(--ink); font-weight:600}
+  .tabs{position:sticky; top:45px; z-index:20; display:flex; gap:6px; padding:14px 0 12px; margin-bottom:8px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(6px); border-bottom:1px solid var(--line)}
+  .tab{font-family:"Archivo",sans-serif; font-weight:700; font-size:14px; color:var(--muted); background:transparent; border:1px solid transparent; border-radius:999px; padding:8px 18px; cursor:pointer}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:#fff; background:var(--amber); border-color:var(--amber)}
+  :root[data-theme="dark"] .tab[aria-selected="true"], :root:not([data-theme="light"]) .tab[aria-selected="true"]{color:#14161A}
+  .panel[hidden]{display:none}
+  section{margin-top:34px}
+  section:first-child{margin-top:20px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+  .sec-head h2{font-size:15px; font-weight:700; letter-spacing:.02em}
+  .sec-head .num{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--amber-ink); font-weight:600}
+  .sec-head .note{margin-left:auto; font-size:12.5px; color:var(--faint)}
+  p{max-width:68ch}
+  .lead-p{color:var(--muted)}
+  .checklist{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px}
+  .checklist li{position:relative; padding-left:28px; font-size:14.5px; max-width:70ch}
+  .checklist li::before{content:""; position:absolute; left:0; top:4px; width:15px; height:15px; border-radius:4px; border:1.5px solid var(--line-strong); background:var(--surface)}
+  .callout{background:var(--amber-soft); border:1px solid color-mix(in srgb,var(--amber) 30%,transparent); border-radius:var(--radius); padding:14px 17px; font-size:14.5px; margin-top:16px; max-width:74ch}
+  .callout .lab{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--amber-ink); font-weight:600; display:block; margin-bottom:5px}
+  .callout.teal{background:var(--teal-soft); border-color:color-mix(in srgb,var(--teal) 30%,transparent)}
+  .callout.teal .lab{color:var(--teal)}
+  .callout b{color:var(--ink)}
+  .diagram-box{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-top:6px; overflow-x:auto}
+  pre{background:var(--code-bg); color:var(--code-ink); border-radius:8px; padding:14px 16px; overflow-x:auto; font-family:"IBM Plex Mono",monospace; font-size:13px; line-height:1.55; margin:10px 0; border:1px solid rgba(255,255,255,.06)}
+  pre.diagram{background:var(--surface-2); color:var(--ink); border:1px dashed var(--line-strong); font-size:12px; line-height:1.45}
+  pre .c{color:#8A8E97} pre .k{color:#F2762E} pre .s{color:#3DC7BE}
+  code.inl{font-family:"IBM Plex Mono",monospace; font-size:12.5px; background:var(--surface-2); border:1px solid var(--line); padding:1px 6px; border-radius:5px; color:var(--teal)}
+  .timeline{display:flex; flex-direction:column; gap:14px; margin-top:6px}
+  .seg{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .seg-head{display:flex; align-items:center; gap:14px; padding:14px 18px; border-bottom:1px solid var(--line); background:var(--surface-2)}
+  .seg-time{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:13px; color:var(--amber-ink); flex:none; width:96px}
+  .seg-title{font-family:"Archivo",sans-serif; font-weight:700; font-size:16px}
+  .seg-body{padding:14px 18px 18px}
+  .lbl{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); font-weight:600; margin:14px 0 6px}
+  ol.steps, ul.plain{margin:6px 0 0; padding-left:20px}
+  ol.steps li, ul.plain li{margin:5px 0; font-size:14.5px; max-width:70ch}
+  .qa{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
+  .qa details{border-bottom:1px solid var(--line)}
+  .qa details:last-child{border-bottom:none}
+  .qa summary{cursor:pointer; padding:13px 18px; font-weight:600; font-size:14.5px; list-style:none; display:flex; gap:10px; align-items:flex-start}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::before{content:"Q"; font-family:"IBM Plex Mono",monospace; color:var(--amber-ink); font-weight:600; flex:none}
+  .qa details[open] summary{background:var(--surface-2)}
+  .qa .ans{padding:0 18px 15px 40px; font-size:14.5px; color:var(--muted); max-width:72ch}
+  .qa .ans b{color:var(--ink)} .qa .ans code{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--teal)}
+  .tbl-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:6px}
+  table{border-collapse:collapse; width:100%; min-width:520px; background:var(--surface); font-size:14px}
+  th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:600; background:var(--surface-2)}
+  tbody tr:last-child td{border-bottom:none}
+  td b{font-weight:600} td code, th code{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--teal)}
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 18px 18px; margin-top:14px}
+  .step-h{display:flex; align-items:baseline; gap:12px; margin-bottom:4px}
+  .step-n{font-family:"Archivo",sans-serif; font-weight:800; color:#fff; background:var(--amber); width:26px; height:26px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; flex:none; font-size:14px}
+  :root[data-theme="dark"] .step-n, :root:not([data-theme="light"]) .step-n{color:#14161A}
+  .step-title{font-family:"Archivo",sans-serif; font-weight:700; font-size:17px}
+  .step-time{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--faint)}
+  .check{display:flex; gap:9px; align-items:flex-start; background:var(--teal-soft); border:1px solid color-mix(in srgb,var(--teal) 30%,transparent); border-radius:8px; padding:10px 13px; margin-top:12px; font-size:14px}
+  .check .ck{color:var(--teal); font-weight:700; flex:none}
+  .check b{color:var(--ink)}
+  .finish{background:var(--surface); border:2px solid var(--amber); border-radius:var(--radius); padding:18px 20px; margin-top:8px; box-shadow:var(--shadow)}
+  .finish h3{font-family:"Archivo",sans-serif; font-size:18px; margin-bottom:10px}
+  .finish .checklist li::before{border-color:var(--amber)}
+  footer{margin-top:52px; padding-top:20px; border-top:1px solid var(--line); color:var(--faint); font-size:13px}
+  footer b{color:var(--muted); font-weight:600}
+  @media (max-width:640px){.seg-head{flex-wrap:wrap; gap:6px} .seg-time{width:auto}}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto; transition:none!important}}
+</style>
+
+<div class="topbar"><div class="topbar-in">
+  <span class="tb-mark">FRC 1721 · Week 05 · Teaching Pack</span>
+  <span class="tb-sep"></span>
+  <button class="toggle" id="themeBtn" aria-label="Toggle color theme">◐ Theme</button>
+</div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 5 of 12 · Phase B begins</div>
+    <h1>Motors, vendordeps &amp; the swerve drivetrain</h1>
+    <p class="goal"><b>Goal for the hour:</b> drive our swerve bot in <b>simulation</b>, find your way around last year's real <b>AdvantageKit swerve</b> code, and write + test the one bit of module math (angle optimization) that makes swerve work.</p>
+    <div class="chips">
+      <span class="chip"><b>60</b> min</span><span class="chip">CTRE Phoenix 6</span><span class="chip">AdvantageKit swerve</span><span class="chip"><b>Sim</b> only (deploy = Wk 6)</span><span class="chip">Orientation, not mastery</span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-mentor" aria-selected="true" aria-controls="panel-mentor">Mentor Guide</button>
+    <button class="tab" role="tab" id="tab-student" aria-selected="false" aria-controls="panel-student">Student Lab</button>
+  </div>
+
+  <!-- MENTOR -->
+  <div class="panel" id="panel-mentor" role="tabpanel" aria-labelledby="tab-mentor">
+    <section>
+      <div class="sec-head"><span class="num">01</span><h2>Before class — prep</h2><span class="note">stack: CTRE Phoenix 6 + AdvantageKit</span></div>
+      <ul class="checklist">
+        <li>Last year's swerve project <b>opens &amp; simulates</b> on your machine. Do a dry-run drive before class.</li>
+        <li>Vendordeps present (ship with the template): <b>AdvantageKit</b> + <b>CTRE Phoenix 6</b>. Confirm <code class="inl">./gradlew build</code>.</li>
+        <li><b>AdvantageScope</b> installed — its field view is how you <em>see</em> the sim robot drive (full AdvantageScope is Week 8–9).</li>
+        <li>A controller, or plan to use <b>Keyboard 0</b> (drag to slot 0, Map gamepad).</li>
+        <li><code class="inl">swerve-basics-week5</code> ready for the <code class="inl">SwerveMath</code> exercise.</li>
+      </ul>
+      <div class="callout"><span class="lab">Most common friction</span>The codebase is <b>big</b> and new students feel lost. Pre-empt it: “You're not expected to understand every file today — we're learning the <em>map</em>, and driving it.”</div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">02</span><h2>Draw this — the drivetrain</h2></div>
+      <div class="diagram-box"><pre class="diagram">   Module FL          Pigeon 2 (gyro)        Module FR
+   drive + steer       heading, center        drive + steer
+   + CANcoder                                 + CANcoder
+          ╲          all on the CAN bus         ╱
+   Module BL                                  Module BR
+
+   chassis speed (vx, vy, ω)  ──kinematics──►  4 module targets (speed, angle)</pre></div>
+      <p class="lead-p" style="margin-top:14px">A swerve drive is four independently-steered wheels. The code's whole job: turn “go this way, spin this fast” into a (speed, angle) target for each module.</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">03</span><h2>Minute-by-minute</h2><span class="note">10 · 10 · 35 · 5</span></div>
+      <div class="timeline">
+        <div class="seg"><div class="seg-head"><span class="seg-time">0:00–0:10</span><span class="seg-title">Warm-up &amp; framing</span></div><div class="seg-body">
+          <ul class="plain"><li>“You can build a subsystem in sim. Today you meet the biggest subsystem on the robot — the drivetrain — and it's real.”</li><li>Set expectations <b>hard</b>: orientation, not mastery. Name the parts, drive it, learn one idea.</li></ul>
+        </div></div>
+        <div class="seg"><div class="seg-head"><span class="seg-time">0:10–0:20</span><span class="seg-title">Concept + live demo</span></div><div class="seg-body">
+          <ol class="steps">
+            <li><b>Motors &amp; controllers</b> — Krakens/Falcons are <b>TalonFX</b> on <b>Phoenix 6</b>, commanded over the <b>CAN bus</b>.</li>
+            <li><b>Vendordeps</b> — Phoenix 6 + AdvantageKit libraries under <code class="inl">vendordeps/</code>; they ship with the template.</li>
+            <li><b>A swerve module</b> — drive + steer + a <b>CANcoder</b>; four of them + a <b>Pigeon 2</b>.</li>
+            <li><b>The IO layer (light)</b> — each device hides behind an interface with a <b>real</b> and a <b>sim</b> version, so the same <code class="inl">Drive</code> runs both. (Why = Week 10.)</li>
+          </ol>
+          <div class="lbl">Live demo (~5 min)</div>
+          <p>Open the swerve project → Simulate → AdvantageScope → <b>drive it around the field</b>. Then a 60-second code tour (the 5-file map). End on: “It looks huge, but it's four modules and a gyro behind IO interfaces.”</p>
+        </div></div>
+        <div class="seg"><div class="seg-head"><span class="seg-time">0:20–0:55</span><span class="seg-title">Hands-on lab</span></div><div class="seg-body">
+          <div class="lbl">Core path</div>
+          <ul class="plain"><li>Build → simulate → <b>drive the sim robot</b> → tour the 5-file map (find the 4 modules + gyro) → complete <code class="inl">SwerveMath.optimize</code> → <code class="inl">./gradlew test</code>.</li></ul>
+          <div class="lbl">Verify per pair</div>
+          <ul class="plain"><li>✅ drives in sim · ✅ can point to the 4 modules + Pigeon 2 · ✅ <code class="inl">optimize</code> test green + can explain “never steer &gt;90°”.</li></ul>
+          <div class="lbl">Stretch</div>
+          <ul class="plain"><li>Read <code class="inl">TunerConstants</code> (wheel radius, gains, offsets) · add an <code class="inl">optimize</code> test · trace a logged IO input.</li></ul>
+          <div class="lbl">Floating priorities</div>
+          <ul class="plain"><li>(1) vendordep/Phoenix build fails — rebuild / share a working build · (2) “I'm lost” → the 5-file map, nothing else · (3) angle-wrap edge cases.</li></ul>
+        </div></div>
+        <div class="seg"><div class="seg-head"><span class="seg-time">0:55–1:00</span><span class="seg-title">Wrap &amp; homework</span></div><div class="seg-body">
+          <ul class="plain"><li>Confirm every pair drove the sim robot and found the four modules.</li><li>Recap: four modules + Pigeon 2, on CAN, behind IO interfaces; kinematics → 4 targets → <code class="inl">optimize</code>.</li><li><b>Homework:</b> build + simulate at home; skim <code class="inl">Drive.java</code> / <code class="inl">runVelocity</code>. <b>Next week: deploy to the real robot.</b></li></ul>
+        </div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">04</span><h2>The 5-file map (code-tour cheat sheet)</h2></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>File</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td><code>Drive.java</code></td><td>The drivetrain <b>subsystem</b> — kinematics + <code>SwerveDrivePoseEstimator</code>, exposes <code>runVelocity(...)</code>. The brain.</td></tr>
+          <tr><td><code>Module.java</code></td><td>One swerve module — wraps a <code>ModuleIO</code>. ×4.</td></tr>
+          <tr><td><code>ModuleIO…</code></td><td>The <b>IO layer</b>: interface + <code>ModuleIOTalonFX</code> (real: TalonFX + CANcoder) + <code>ModuleIOSim</code>.</td></tr>
+          <tr><td><code>GyroIOPigeon2</code></td><td>The gyro behind an IO interface — our <b>Pigeon 2</b>.</td></tr>
+          <tr><td><code>generated/TunerConstants</code></td><td><b>Generated by CTRE Tuner X</b> — wheel radius, gear ratios, gains, CANcoder offsets. Per-robot.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="lead-p" style="margin-top:12px"><code class="inl">RobotContainer</code> picks <code class="inl">new ModuleIOTalonFX(...)</code> + <code class="inl">new GyroIOPigeon2()</code>. Also around: <code class="inl">PhoenixOdometryThread</code> (250 Hz on CAN FD / 100 Hz RIO CAN).</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">05</span><h2>Anticipated questions</h2></div>
+      <div class="qa">
+        <details><summary>Why so many files for a drivetrain?</summary><div class="ans">It does a lot, and it's built so the same code runs on the real bot and in sim (the IO layer). The 5-file map is all you need today.</div></details>
+        <details><summary>What's Phoenix 6 / a TalonFX?</summary><div class="ans">Phoenix 6 is CTRE's software library; a TalonFX is the controller inside a Kraken/Falcon. You command it over CAN; its firmware runs the tight loops.</div></details>
+        <details><summary>Why never steer more than 90°?</summary><div class="ans">A wheel pointing backward and spinning in reverse pushes the robot the same way as forward+forward — so if the target is &gt;90° away, flipping is the faster steer. That's <code>optimize</code>.</div></details>
+        <details><summary>Do we have to understand the IO layer?</summary><div class="ans">Not this week — know it exists and why (same code, real or sim). The full story (deterministic replay) is Week 10.</div></details>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">06</span><h2>Differentiation &amp; contingencies</h2></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th></th><th>New to programming</th><th>Knows Java already</th></tr></thead>
+        <tbody>
+          <tr><td><b>Focus</b></td><td>Drive it in sim; name the parts; get <code>optimize</code> passing.</td><td><code>TunerConstants</code>, the IO split, tracing a logged input.</td></tr>
+          <tr><td><b>Success</b></td><td>Robot drives in sim; can point to the 4 modules; <code>optimize</code> green.</td><td>Can explain the IO layer + what Tuner X generates.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><span class="lab">Contingencies</span><b>Build fails (vendordep):</b> re-import maven-offline or use a known-good copy; pairs can share a build for the tour. · <b>Totally lost:</b> collapse to “drive the sim robot” + “finish <code class="inl">optimize</code>” — both are real wins.</div>
+    </section>
+  </div>
+
+  <!-- STUDENT -->
+  <div class="panel" id="panel-student" role="tabpanel" aria-labelledby="tab-student" hidden>
+    <section>
+      <p class="lead-p" style="font-size:16px">By the end of this hour: you'll have <b>driven our swerve robot in the simulator</b>, found your way around last year's real swerve code, and written + tested the one piece of module math that makes swerve work. <b style="color:var(--ink)">Today you're a tourist, not a builder</b> — nobody writes a swerve drive in an hour.</p>
+      <div class="callout teal"><span class="lab">Words this week</span><b>Swerve module</b> = a corner: drive + steer + angle sensor. · <b>TalonFX</b> = the controller in our Kraken/Falcon motors. · <b>CAN bus</b> = the shared wire all devices talk on. · <b>Vendordep</b> = a vendor's code library.</div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">▶</span><h2>Our robot's drivetrain</h2></div>
+      <div class="diagram-box"><pre class="diagram">   Module FL          Pigeon 2 (gyro)        Module FR
+   drive + steer                              drive + steer
+   + CANcoder         all on the CAN bus      + CANcoder
+   Module BL                                  Module BR
+
+   "go this way, spin this fast"  ──►  a (speed, angle) target per module</pre></div>
+    </section>
+
+    <div class="step"><div class="step-h"><span class="step-n">0</span><span class="step-title">Open the project</span><span class="step-time">3 min</span></div>
+      <p>Open last year's swerve project (or the AdvantageKit TalonFX template). Build it:</p>
+<pre>./gradlew build        <span class="c"># Windows: gradlew build</span></pre>
+      <div class="check"><span class="ck">✅ Checkpoint 1</span><span><code class="inl">BUILD SUCCESSFUL</code>. Fails on a CTRE/AdvantageKit vendordep? Tell a mentor — usually a one-time download.</span></div>
+      <div class="callout teal"><span class="lab">Expect to feel lost</span>It's a big codebase. You will <b>not</b> read all of it today — we learn the map and drive it.</div></div>
+
+    <div class="step"><div class="step-h"><span class="step-n">1</span><span class="step-title">Drive it in the simulator</span><span class="step-time">8 min</span></div>
+      <ul class="plain">
+        <li><code class="inl">WPILib: Simulate Robot Code</code>.</li>
+        <li>Open <b>AdvantageScope</b>, connect to the simulator — you'll see the robot on a field.</li>
+        <li>Drive with a controller (or <b>Keyboard 0</b> → slot 0 → Map gamepad).</li>
+      </ul>
+      <div class="check"><span class="ck">✅ Checkpoint 2</span><span>You can drive around the field. Strafe sideways — that's what makes swerve <em>swerve</em>.</span></div></div>
+
+    <div class="step"><div class="step-h"><span class="step-n">2</span><span class="step-title">Tour the map</span><span class="step-time">10 min</span></div>
+      <p>Open these five files, read the <b>top comment / class name only</b>:</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>File</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td><code>Drive.java</code></td><td>The drivetrain <b>subsystem</b> — the brain. Find <code>runVelocity(...)</code>.</td></tr>
+          <tr><td><code>Module.java</code></td><td><b>One</b> module (there are four).</td></tr>
+          <tr><td><code>ModuleIOTalonFX</code></td><td>The <b>real</b> hardware — TalonFX + CANcoder.</td></tr>
+          <tr><td><code>GyroIOPigeon2</code></td><td>The <b>Pigeon 2</b> gyro.</td></tr>
+          <tr><td><code>generated/TunerConstants</code></td><td>Numbers <b>generated by Tuner X</b> — wheel radius, gains, offsets.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Then in <code class="inl">RobotContainer.java</code>, find <code class="inl">new ModuleIOTalonFX(...)</code> and <code class="inl">new GyroIOPigeon2()</code>.</p>
+      <div class="check"><span class="ck">✅ Checkpoint 3</span><span>You can point to the four modules + the gyro, and say which file is “the brain.”</span></div>
+      <div class="callout"><span class="lab">The trick</span>Every device hides behind an <b>IO interface</b> with a real and a sim version — that's why the same <code class="inl">Drive</code> runs on the robot and in sim. (Why it's powerful: Week 10.)</div></div>
+
+    <div class="step"><div class="step-h"><span class="step-n">3</span><span class="step-title">Write the swerve math</span><span class="step-time">12 min</span></div>
+      <p>In <code class="inl">swerve-basics-week5 → util/SwerveMath.java</code>, complete <b><code class="inl">optimize</code></b>: if the target angle is more than 90° away, flip the wheel 180° and drive in reverse.</p>
+<pre><span class="k">if</span> (Math.abs(delta) &gt; <span class="s">90.0</span>) {
+  <span class="k">return new</span> ModuleSetpoint(
+      -desired.speedMetersPerSec(),              <span class="c">// reverse</span>
+      wrapDegrees(desired.angleDeg() + <span class="s">180.0</span>)); <span class="c">// flip 180°</span>
+}</pre>
+<pre>./gradlew test</pre>
+      <div class="check"><span class="ck">✅ Checkpoint 4</span><span>Tests pass. A wheel at 0° asked for <b>170°</b> → <b>-10° with reversed speed</b> (a 10° steer, not 170°).</span></div></div>
+
+    <div class="finish" style="margin-top:20px"><h3>🏁 You're done when…</h3>
+      <ul class="checklist"><li>You drove the robot in the simulator.</li><li>You can point to the four modules + the Pigeon 2 in the code.</li><li><code class="inl">./gradlew test</code> passes, and you can explain “never steer more than 90°.”</li></ul></div>
+
+    <section>
+      <div class="sec-head"><span class="num">★</span><h2>Stretch goals</h2></div>
+      <ol class="steps">
+        <li><b>Read <code class="inl">TunerConstants</code></b> — <code class="inl">kWheelRadius</code>, gains, a CANcoder offset. Generated by Tuner X for <em>our</em> robot.</li>
+        <li><b>Add a test</b> — one more <code class="inl">optimize</code> / <code class="inl">shortestDelta</code> wraparound case.</li>
+        <li><b>Follow a value</b> — in <code class="inl">ModuleIOTalonFX</code>, find a drive reading that becomes a logged input (a Week 8 preview).</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">?</span><h2>Troubleshooting</h2></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>Problem</th><th>Try this</th></tr></thead>
+        <tbody>
+          <tr><td><code>gradlew is not recognized</code></td><td>Open the actual project folder (with its wrapper), not a loose zip. PowerShell: <code>.\gradlew</code>.</td></tr>
+          <tr><td><code>BUILD FAILED</code> on CTRE/AdvantageKit</td><td>A vendordep didn't download — tell a mentor; pair on a working build for the tour.</td></tr>
+          <tr><td>Can't see the robot in AdvantageScope</td><td>Sim running + AdvantageScope connected to <b>Simulator</b>. Sim still runs without it.</td></tr>
+          <tr><td>Robot won't drive</td><td><b>Teleoperated</b>, and a joystick in <b>slot 0</b> (controller or Keyboard 0 + Map gamepad).</td></tr>
+          <tr><td>“I'm totally lost”</td><td>Normal. Close everything except the 5-file map.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">HW</span><h2>Homework</h2></div>
+      <ol class="steps"><li>Make sure the swerve project <b>builds + simulates</b> on your laptop.</li><li>Skim <code class="inl">Drive.java</code> → find <code class="inl">runVelocity(...)</code>.</li><li><b>Next week we deploy to the real robot.</b> 🤖</li></ol>
+    </section>
+  </div>
+
+  <footer><b>FRC 1721 · Week 5 Teaching Pack.</b> Motors, vendordeps &amp; the swerve drivetrain — Phase B begins. Stack: CTRE Phoenix 6 + AdvantageKit swerve. Pairs with the <code>swerve-basics-week5</code> starter (verified: <code>SwerveMath</code> 23/23) and the 12-week program.</footer>
+</div>
+
+<script>
+  (function(){
+    var root=document.documentElement;
+    document.getElementById('themeBtn').addEventListener('click',function(){
+      var cur=root.getAttribute('data-theme');
+      if(!cur) cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      root.setAttribute('data-theme', cur==='dark'?'light':'dark');
+    });
+    var tabs=[['tab-mentor','panel-mentor'],['tab-student','panel-student']];
+    function select(id){tabs.forEach(function(t){var s=t[0]===id;document.getElementById(t[0]).setAttribute('aria-selected',s?'true':'false');document.getElementById(t[1]).hidden=!s;});window.scrollTo({top:0,behavior:'auto'});}
+    tabs.forEach(function(t){document.getElementById(t[0]).addEventListener('click',function(){select(t[0]);});});
+  })();
+</script>
